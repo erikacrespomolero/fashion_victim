@@ -7,6 +7,7 @@ Curso: 4o
 Autores: Candela, Andrés y Érika
 '''
 
+import os
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
@@ -71,8 +72,10 @@ class Settings:
     images_directory: Path = PROJECT_ROOT / "data" / "images"
     assets_directory: Path = PROJECT_ROOT / "assets"
     detector_weights: Path = PROJECT_ROOT / "models" / "clothing_detector.pt"
-    background_model: str = "u2netp"  # Lighter than "isnet-general-use"; fits small servers.
-    material_model: Optional[str] = None  # "openai/clip-vit-base-patch32" enables it (needs ~1 GB more RAM).
+    # Defaults fit a 1 GB server. Set FAV_BACKGROUND_MODEL=isnet-general-use and
+    # FAV_MATERIAL_MODEL=openai/clip-vit-base-patch32 where there is more memory.
+    background_model: str = field(default_factory=lambda: os.environ.get("FAV_BACKGROUND_MODEL", "u2netp"))
+    material_model: Optional[str] = field(default_factory=lambda: os.environ.get("FAV_MATERIAL_MODEL") or None)
     max_image_side: int = 1280
     max_detections: int = 6
     detection_confidence: float = 0.4
