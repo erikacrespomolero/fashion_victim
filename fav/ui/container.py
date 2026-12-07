@@ -40,7 +40,7 @@ class ServiceContainer:
         logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s: %(message)s")
         self.settings = Settings()
         database = Database(self.settings.database_path)
-        self.wardrobe = WardrobeRepository(database)
+        self.wardrobe = WardrobeRepository(database, self.settings.images_directory)
         self.auth = AuthService(UserRepository(database), PasswordHasher())
         self.styler = PageStyler(self.settings.assets_directory)
         self.feedback_repository = FeedbackRepository(database)
