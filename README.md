@@ -1,3 +1,13 @@
+---
+title: Fashion Victim
+emoji: 👗
+colorFrom: yellow
+colorTo: red
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 <!--
 Universidad de La Laguna
 Escuela Superior de Ingeniería y Tecnología
