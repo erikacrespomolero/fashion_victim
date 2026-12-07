@@ -71,8 +71,8 @@ class Settings:
     images_directory: Path = PROJECT_ROOT / "data" / "images"
     assets_directory: Path = PROJECT_ROOT / "assets"
     detector_weights: Path = PROJECT_ROOT / "models" / "clothing_detector.pt"
-    background_model: str = "isnet-general-use"  # Faster alternative: "u2netp".
-    material_model: Optional[str] = "openai/clip-vit-base-patch32"  # None disables it.
+    background_model: str = "u2netp"  # Lighter than "isnet-general-use"; fits small servers.
+    material_model: Optional[str] = None  # "openai/clip-vit-base-patch32" enables it (needs ~1 GB more RAM).
     max_image_side: int = 1280
     max_detections: int = 6
     detection_confidence: float = 0.4
